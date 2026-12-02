@@ -43,13 +43,13 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Charge Sub-Or
     And I should see "Lighting Products" in the "First Checkout Shipping Grid Title" element
     And I should see following "First Checkout Shipping Grid" grid:
       | SKU      | Product            | Qty | Price  | Subtotal |
-      | LIGHT001 | Lighting Product 1 | 2   | $10.00 | $20.00   |
+      | LIGHT001 | Lighting Product 1 | 2   | $10.00 | Subtotal: $20.00 |
     And records in "First Checkout Shipping Grid" should be 1
     And I should see "Phones" in the "Second Checkout Shipping Grid Title" element
     And I should see following "Second Checkout Shipping Grid" grid:
       | SKU      | Product         | Qty | Price  | Subtotal |
-      | PHONE001 | Phone Product 1 | 1   | $20.00 | $20.00   |
-      | PHONE002 | Phone Product 2 | 2   | $15.00 | $30.00   |
+      | PHONE001 | Phone Product 1 | 1   | $20.00 | Subtotal: $20.00 |
+      | PHONE002 | Phone Product 2 | 2   | $15.00 | Subtotal: $30.00 |
     And records in "Second Checkout Shipping Grid" should be 2
     When I click "Submit Order"
     And I fill "MultiStep Checkout Stripe Payment Element Form" with:
