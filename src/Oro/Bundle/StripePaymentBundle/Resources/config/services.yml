@@ -100,3 +100,24 @@ services:
         tags:
             - { name: 'kernel.event_listener', event: 'oro_operation.oro_order_payment_transaction_cancel.announce', method: 'onOperationAnnounce' }
             - { name: 'kernel.event_listener', event: 'oro_operation.oro_order_payment_transaction_refund.announce', method: 'onOperationAnnounce' }
+
+    oro_stripe_payment.event_listener.datagrid.add_reference_column_to_order_payment_transactions_grid:
+        class: 'Oro\Bundle\StripePaymentBundle\EventListener\Datagrid\AddReferenceColumnToPaymentTransactionsGridListener'
+        arguments:
+            - '@doctrine'
+            - '%oro_stripe_payment.payment_method.stripe_payment_element.prefixed_identifier_generator.prefix%'
+            - 'Oro\Bundle\OrderBundle\Entity\Order'
+            - 'order_id'
+        tags:
+            # Runs after oro_stripe.event_listener.order_payment_transaction_grid which adds the same column.
+            - { name: 'kernel.event_listener', event: 'oro_datagrid.datagrid.build.before.order-payment-transactions-grid', method: 'onBuildBefore', priority: -10 }
+
+    oro_stripe_payment.event_listener.datagrid.add_reference_column_to_invoice_payment_transactions_grid:
+        class: 'Oro\Bundle\StripePaymentBundle\EventListener\Datagrid\AddReferenceColumnToPaymentTransactionsGridListener'
+        arguments:
+            - '@doctrine'
+            - '%oro_stripe_payment.payment_method.stripe_payment_element.prefixed_identifier_generator.prefix%'
+            - 'Oro\Bundle\InvoiceBundle\Entity\Invoice'
+            - 'invoice_id'
+        tags:
+            - { name: 'kernel.event_listener', event: 'oro_datagrid.datagrid.build.before.invoice-payment-transactions-grid', method: 'onBuildBefore' }

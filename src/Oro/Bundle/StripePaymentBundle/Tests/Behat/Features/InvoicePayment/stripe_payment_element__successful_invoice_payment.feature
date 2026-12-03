@@ -1,4 +1,5 @@
 @regression
+@ticket-BB-26982
 @behat-test-env
 @fixture-OroStripePaymentBundle:InvoicePayment/stripe_payment_element__successful_invoice_payment.yml
 
@@ -90,8 +91,8 @@ Feature: Stripe Payment Element - Successful Invoice Payment
 
   Scenario: Check Payments section on invoice back-office page
     Given I should see following "Invoice Payment Transactions Grid" grid:
-      | Payment Method         | Type   | Amount     | Successful |
-      | Stripe Payment Element | Charge | $12,345.67 | Yes        |
+      | Payment Method         | Type   | Amount     | Successful | Reference |
+      | Stripe Payment Element | Charge | $12,345.67 | Yes        | pi_123    |
     And I should see following actions for Stripe Payment Element in "Invoice Payment Transactions Grid":
       | Refund |
 
