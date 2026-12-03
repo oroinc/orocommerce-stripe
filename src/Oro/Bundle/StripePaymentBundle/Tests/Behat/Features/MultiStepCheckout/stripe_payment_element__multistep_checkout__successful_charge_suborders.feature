@@ -1,4 +1,5 @@
 @regression
+@ticket-BB-26982
 @behat-test-env
 @fixture-OroFlatRateShippingBundle:FlatRateIntegration.yml
 @fixture-OroCheckoutBundle:Shipping.yml
@@ -129,8 +130,8 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Charge Sub-Or
 
   Scenario: Check Payments section on main order back-office page
     Given I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type     | Amount | Successful |
-      | Stripe Payment Element | Purchase | $76.00 | Yes        |
+      | Payment Method         | Type     | Amount | Successful | Reference |
+      | Stripe Payment Element | Purchase | $76.00 | Yes        |           |
 
   Scenario: Check Payment Method and Payment Status on first sub-order back-office page
     When I go to Sales/ Orders
@@ -142,8 +143,8 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Charge Sub-Or
 
   Scenario: Check Payments section on first sub-order back-office page
     Given I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type   | Amount | Successful |
-      | Stripe Payment Element | Charge | $23.00 | Yes        |
+      | Payment Method         | Type   | Amount | Successful | Reference |
+      | Stripe Payment Element | Charge | $23.00 | Yes        | pi_123    |
     And I should see following actions for Stripe Payment Element in "Order Payment Transaction Grid":
       | Refund |
 
@@ -157,7 +158,7 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Charge Sub-Or
 
   Scenario: Check Payments section on second sub-order back-office page
     Given I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type   | Amount | Successful |
-      | Stripe Payment Element | Charge | $53.00 | Yes        |
+      | Payment Method         | Type   | Amount | Successful | Reference |
+      | Stripe Payment Element | Charge | $53.00 | Yes        | pi_123    |
     And I should see following actions for Stripe Payment Element in "Order Payment Transaction Grid":
       | Refund |
