@@ -1,4 +1,5 @@
 @regression
+@ticket-BB-26982
 @behat-test-env
 @fixture-OroFlatRateShippingBundle:FlatRateIntegration.yml
 @fixture-OroCheckoutBundle:Shipping.yml
@@ -130,8 +131,8 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Authorization
       | Payment Method | Stripe Payment Element |
       | Payment Status | Payment authorized     |
     And I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type     | Amount | Successful |
-      | Stripe Payment Element | Purchase | $76.00 | Yes        |
+      | Payment Method         | Type     | Amount | Successful | Reference |
+      | Stripe Payment Element | Purchase | $76.00 | Yes        |           |
 
   Scenario: Check Payments section on first sub-order back-office page with authorize transaction
     When I go to Sales/ Orders
@@ -141,8 +142,8 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Authorization
       | Payment Method | Stripe Payment Element |
       | Payment Status | Payment authorized     |
     And I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type      | Amount | Successful |
-      | Stripe Payment Element | Authorize | $23.00 | Yes        |
+      | Payment Method         | Type      | Amount | Successful | Reference |
+      | Stripe Payment Element | Authorize | $23.00 | Yes        | pi_123    |
     And I should see following actions for Stripe Payment Element in "Order Payment Transaction Grid":
       | Capture              |
       | Cancel Authorization |
@@ -155,8 +156,8 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Authorization
       | Payment Method | Stripe Payment Element |
       | Payment Status | Payment authorized     |
     And I should see following "Order Payment Transaction Grid" grid:
-      | Payment Method         | Type      | Amount | Successful |
-      | Stripe Payment Element | Authorize | $53.00 | Yes        |
+      | Payment Method         | Type      | Amount | Successful | Reference |
+      | Stripe Payment Element | Authorize | $53.00 | Yes        | pi_123    |
     And I should see following actions for Stripe Payment Element in "Order Payment Transaction Grid":
       | Capture              |
       | Cancel Authorization |
