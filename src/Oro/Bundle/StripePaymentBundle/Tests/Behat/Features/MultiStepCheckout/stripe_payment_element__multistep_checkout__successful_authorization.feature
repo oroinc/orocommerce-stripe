@@ -32,7 +32,6 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Successful Authorization
     Then Page title equals to "Order Review - Checkout"
 
   Scenario: Submit order with successful Stripe authorization
-    When I click "Expand Checkout Footer"
     Then I should see Checkout Totals with data:
       | Subtotal | $20.00 |
       | Shipping | $3.00  |

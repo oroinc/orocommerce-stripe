@@ -26,7 +26,6 @@ Feature: Stripe Payment Element - Multi-Step Checkout - Declined Payment
     Then Page title equals to "Order Review - Checkout"
 
   Scenario: Submit order with declined Stripe payment
-    When I click "Expand Checkout Footer"
     Then I should see Checkout Totals with data:
       | Subtotal | $20.00 |
       | Shipping | $3.00  |
